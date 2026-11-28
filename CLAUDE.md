@@ -28,10 +28,12 @@ db Dumbbell Functional Circuit · pb Runner Power Build · hiit Explosive HIIT B
 - GitHub Pages fra `main` og rod. Den udgivne fil skal hedde `index.html`.
 - iOS: Del, derefter "Føj til hjemmeskærm". Appen har apple-mobile-web-app-tags og safe-area-padding.
 - Fremgang gemmes i localStorage pr. adresse (`wk-<id>`). Skift af adresse nulstiller fremgangen.
+- Direkte links: `adresse#id` åbner et program (`#db`, `#pb`, `#hiit`, `#pil`, `#yoga`, `#gf`) og genoptager ved gemt trin. Menukortene er rigtige `<a href="#id">`-links. Sidetitlen skifter til programnavnet, så en genvej på hjemmeskærmen får det navn. Hash-routing er i `template.html` (`nav`, `route`).
 
 ## Kendte forbehold
 - HIIT: "6 cyklusser" er tolket som arbejde, hvile, arbejde, hvile (2 min pr. cyklus), så det samlede forløb bliver ca. 51 min, ikke de 45 min fra den oprindelige plan.
-- Styrkeprogrammer viser kun %-af-1RM som tekst og udregner ikke vægte.
+- Udstyr derhjemme: håndvægte op til 20 kg hver og elastikker. Ingen stang. Styrketrin styres med "stop 1-2 reps før udmattelse" (RIR), tempo og pauser i stedet for %-af-1RM, og appen udregner ikke vægte.
+- Runner Power Build (pb) er hjemmeversionen: Front Squats (2 x 20 kg) erstatter Back Squats, og Single-Leg Hip Thrusts (20 kg på hoften) erstatter Hip Thrusts med stang. `backsquat` og `hipthrust` ligger stadig i `EX`, hvis programmet skal bruges i et fitnesscenter igen.
 - Skrifter (Manrope, Barlow Condensed) hentes fra Google Fonts. Uden net bruges systemskrifter.
 
 ## Idéer

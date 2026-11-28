@@ -39,6 +39,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .mhead p{margin:8px 0 0;color:var(--ink2);font-size:15px}
 .cards{display:flex;flex-direction:column;gap:10px}
 .pc{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 16px 22px;position:relative;overflow:hidden}
+a.pc{text-decoration:none;color:inherit;-webkit-user-drag:none}
+a.pc:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .pc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c)}
 .pc h2{margin:0;font-size:21px;line-height:1.15;font-weight:800;text-wrap:balance}
 .pc .m{color:var(--ink2);font-size:14px;font-weight:700;color:var(--c)}
@@ -154,12 +156,16 @@ const pts=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
 const root=document.documentElement;
 function buildMenu(){const c=$('cards');c.innerHTML='';let grp=null;
 PROGRAMS.forEach(p=>{if(p.group!==grp){grp=p.group;const h=document.createElement('div');h.className='mg';h.textContent=grp;c.appendChild(h)}
-const b=document.createElement('button');b.className='pc';b.style.setProperty('--c','var(--acc-'+p.acc+')');
+const b=document.createElement('a');b.className='pc';b.href='#'+p.id;b.draggable=false;b.style.setProperty('--c','var(--acc-'+p.acc+')');
 const saved=parseInt(store.get('wk-'+p.id)||'0',10);
 b.innerHTML='<span class="m">'+p.meta+' · '+p.steps.length+' trin</span><h2>'+p.name+'</h2><p>'+p.desc+'</p><span class="go"><span style="font-size:14px;color:var(--ink2);font-weight:700">'+(saved>0?'Fortsæt ved trin '+(saved+1):'Klar til start')+'</span><span>'+(saved>0?'Fortsæt':'Start')+'</span></span>';
-b.onclick=()=>openProg(p,saved);c.appendChild(b)})}
-function openProg(p,i){prog=p;steps=p.steps;root.dataset.prog=p.id;$('menu').hidden=true;$('player').hidden=false;go(Math.min(Math.max(i||0,0),steps.length-1))}
-function home(){stopTimer();prog=null;$('player').hidden=true;$('sheet').hidden=true;root.dataset.prog='';buildMenu();$('menu').hidden=false}
+b.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();openProg(p,saved)};c.appendChild(b)})}
+/* Direkte links: adresse#id åbner et program (db, pb, hiit, pil, yoga, gf). Uden hash vises menuen. */
+function nav(id){if(location.hash.slice(1)===(id||''))return;try{history.pushState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){location.hash=id||''}}
+function route(){const id=location.hash.slice(1),p=PROGRAMS.find(x=>x.id===id);
+if(p){if(!prog||prog.id!==p.id)openProg(p,parseInt(store.get('wk-'+p.id)||'0',10))}else if(prog)home()}
+function openProg(p,i){nav(p.id);prog=p;steps=p.steps;root.dataset.prog=p.id;document.title=p.name;$('menu').hidden=true;$('sheet').hidden=true;$('player').hidden=false;go(Math.min(Math.max(i||0,0),steps.length-1))}
+function home(){nav('');stopTimer();prog=null;document.title='Træningsguide';$('player').hidden=true;$('sheet').hidden=true;root.dataset.prog='';buildMenu();$('menu').hidden=false}
 function setEx(key){ex=EX[key];$('env').innerHTML=(ex.env||'')+(ex.ticks?'<g id="tks"></g>':'');
 $('gl').style.display=ex.noground?'none':'';
 tk=[];if(ex.ticks){const g=$('tks');for(let k=0;k<8;k++){const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('y1','224');l.setAttribute('y2','231');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');l.style.stroke='var(--ink2)';g.appendChild(l);tk.push(l)}}
@@ -219,7 +225,8 @@ b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t">'+s.title+'<small>'
 b.onclick=()=>{$('sheet').hidden=true;go(i)};l.appendChild(b)});
 $('sheet').hidden=false;const on=l.querySelector('.on');if(on)on.scrollIntoView({block:'center'})}
 $('ov').onclick=openSheet;$('shx').onclick=()=>{$('sheet').hidden=true};
-buildMenu();requestAnimationFrame(loop);
+addEventListener('popstate',route);addEventListener('hashchange',route);
+buildMenu();route();requestAnimationFrame(loop);
 </script>
 </body>
 </html>

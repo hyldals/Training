@@ -39,6 +39,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .mhead p{margin:8px 0 0;color:var(--ink2);font-size:15px}
 .cards{display:flex;flex-direction:column;gap:10px}
 .pc{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 16px 22px;position:relative;overflow:hidden}
+a.pc{text-decoration:none;color:inherit;-webkit-user-drag:none}
+a.pc:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .pc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c)}
 .pc h2{margin:0;font-size:21px;line-height:1.15;font-weight:800;text-wrap:balance}
 .pc .m{color:var(--ink2);font-size:14px;font-weight:700;color:var(--c)}
@@ -245,6 +247,10 @@ bulgarian:{cues:['Bagerste fod på bænken, og forreste fod langt nok frem','Sæ
 poses:[P([178,138],5,[196,G],[118,175],HG1,HG2),P([172,172],5,[200,G],[118,175],HG1,HG2)],dur:[1.1,1.1]},
 hipthrust:{cues:['Overryggen mod bænken og stangen over hoften','Pres hoften op til en lige linje fra knæ til skulder, og spænd balden'],nodb:true,bar:'hip',env:BENCHH,ext:[80,235],
 poses:[P([182,198],-64,[225,G],[218,G],[50,25],[48,25],{hd:-90}),P([186,172],-90,[225,G],[218,G],[56,0],[54,0],{hd:-90})],dur:[1,1]},
+frontsquat:{cues:['Vægtene ved skuldrene, albuerne fremme og brystet højt','Sænk dig i 3 sek til dyb squat, og pres op gennem hele foden'],
+poses:[P([170,135],0,[180,G],[162,G],RK1,RK2),P([152,172],22,[182,G],[164,G],RK1,RK2)],dur:[1.4,1]},
+slhipthrust:{cues:['Overryggen mod bænk eller sofa og vægten på hoften','Pres op på ét ben, hold 1 sek øverst, og sænk i 3 sek'],nodb:true,bar:'hip',env:BENCHH,ext:[80,235],
+poses:[P([182,198],-64,[225,G],[220,160],[50,25],[48,25],{hd:-90}),P([186,172],-90,[225,G],[224,132],[56,0],[54,0],{hd:-90})],dur:[1,1]},
 jumpsquat:{cues:['Sæt dig ned, og hop eksplosivt op med armene fremad og op','Land blødt med bøjede knæ, og gå direkte ind i næste'],nodb:true,
 poses:[P([150,170],25,[186,G],[172,G],[-18,42],[-20,44]),P([170,118],0,[178,198],[164,198],OV1,OV2)],dur:[.45,.4]},
 calf:{cues:['Stå på ét ben, og pres op på tæerne så højt som muligt','Sænk langsomt og kontrolleret ned, uden at hvile i bunden'],
@@ -310,10 +316,10 @@ const circuit=(n,rounds,rs,list)=>{for(let r=1;r<=rounds;r++){list.forEach((e,i)
 if(r<rounds)s.push(Object.assign(rest(rs),{section:'Kreds '+n+' · '+rounds+' runder',ctx:'Kreds '+n+' af 3 · Hvil efter runde '+r}))}};
 circuit(1,3,60,[
 S('thruster',{title:'Dumbbell Thrusters',big:'10–12',unit:'reps',note:'Moderat intensitet'}),
-S('row',{title:'Bent-Over Rows',big:'12',unit:'reps',note:'70–75 % af 1RM'}),
+S('row',{title:'Bent-Over Rows',big:'12',unit:'reps',note:'Stop 1–2 reps før udmattelse'}),
 S('stepup',{title:'Step-Ups',big:'10',unit:'reps pr. ben',note:'Moderat intensitet'})]);
 circuit(2,3,60,[
-S('rdl',{title:'Romanian Deadlifts',big:'12',unit:'reps',note:'70–75 % af 1RM'}),
+S('rdl',{title:'Romanian Deadlifts',big:'12',unit:'reps',note:'Stop 1–2 reps før udmattelse'}),
 S('chest',{title:'Chest Press',big:'10–12',unit:'reps',note:'Gulv eller bænk · moderat intensitet'}),
 S('lunge',{title:'Reverse Lunges',big:'10',unit:'reps pr. ben',note:'Moderat intensitet'})]);
 circuit(3,2,90,[
@@ -350,10 +356,11 @@ const wu=(k,t,b,u,n)=>S(k,{section:A,title:t,big:b,unit:u,note:n});
 s.push(wu('legswing','Leg Swings','8','min dynamisk opvarmning','Øg bevægeudslaget gradvist, og aktivér løbemusklerne'));
 s.push(wu('hipcircle','Hip Circles','Let','intensitet · del af opvarmningen'));
 s.push(wu('walklunge','Walking Lunges','Let','intensitet · del af opvarmningen'));
-s.push(wu('bridge','Glute Bridges','Let','intensitet · del af opvarmningen'));
-blk(s,'Styrkeblok 1 · 4 runder',4,[S('backsquat',{title:'Back Squats',big:'6',unit:'reps',note:'80–85 % af 1RM'}),S('sldl',{title:'Single-Leg Romanian Deadlifts',big:'8',unit:'reps pr. ben',note:'75–80 % af 1RM'})],rs('2–3','min hvile mellem runder',150),'Styrkeblok 1',false);
-blk(s,'Styrkeblok 2 · 4 runder',4,[S('bulgarian',{title:'Bulgarian Split Squats',big:'8',unit:'reps pr. ben',note:'75–80 % af 1RM'}),S('hipthrust',{title:'Hip Thrusts',big:'10',unit:'reps',note:'80–85 % af 1RM'})],rs('2–3','min hvile mellem runder',150),'Styrkeblok 2',false);
-blk(s,'Powerblok · 3 runder',3,[S('jumpsquat',{title:'Jump Squats',big:'6',unit:'eksplosive reps',note:'Kropsvægt'}),S('calf',{title:'Single-Leg Calf Raises',big:'12',unit:'reps pr. ben',note:'Moderat modstand'})],rs('90','sek hvile mellem runder',90),'Powerblok',false);
+s.push(wu('bridge','Glute Bridges','Let','intensitet · del af opvarmningen','Elastik lige over knæene aktiverer balden'));
+const RIR='Stop 1–2 reps før udmattelse';
+blk(s,'Styrkeblok 1 · 4 runder',4,[S('frontsquat',{title:'Front Squats',big:'8–10',unit:'reps · 3 sek ned',note:'2 × 20 kg · '+RIR+' · for let: 1 sek pause i bunden'}),S('sldl',{title:'Single-Leg Romanian Deadlifts',big:'8–10',unit:'reps pr. ben',note:'2 × 20 kg · '+RIR+' · 3 sek ned'})],rs('2–3','min hvile mellem runder',150),'Styrkeblok 1',false);
+blk(s,'Styrkeblok 2 · 4 runder',4,[S('bulgarian',{title:'Bulgarian Split Squats',big:'8–10',unit:'reps pr. ben',note:'2 × 20 kg · '+RIR+' · 3 sek ned'}),S('slhipthrust',{title:'Single-Leg Hip Thrusts',big:'8–10',unit:'reps pr. ben',note:'20 kg på hoften · '+RIR+' · hold 1 sek øverst'})],rs('2–3','min hvile mellem runder',150),'Styrkeblok 2',false);
+blk(s,'Powerblok · 3 runder',3,[S('jumpsquat',{title:'Jump Squats',big:'6',unit:'eksplosive reps',note:'Kropsvægt'}),S('calf',{title:'Single-Leg Calf Raises',big:'12',unit:'reps pr. ben',note:'Vægt i hånden · langsomt tempo · '+RIR})],rs('90','sek hvile mellem runder',90),'Powerblok',false);
 const C='Nedkøling · 5 min';
 s.push(S('lowlunge',{section:C,title:'Hoftebøjere',big:'45',unit:'sek pr. side',secs:45,note:'5 min statisk udstrækning og foam rolling'}));
 s.push(S('fig4',{section:C,title:'Baller',big:'45',unit:'sek pr. side',secs:45,note:'Rul gerne ballerne med foam roller bagefter'}));
@@ -418,7 +425,7 @@ return s}
 
 const PROGRAMS=[
 {id:'db',acc:'db',group:'Styrke',name:'Dumbbell Functional Circuit',meta:'Styrketræning · 35 min · Moderat',desc:'Helkrops-kreds med håndvægte, der supplerer løbetræningen',steps:dumbbell()},
-{id:'pb',acc:'pb',group:'Styrke',name:'Runner Power Build',meta:'Styrketræning · 40 min · Hårdt',desc:'Benstyrke, der støtter løbet og forebygger skader',steps:powerbuild()},
+{id:'pb',acc:'pb',group:'Styrke',name:'Runner Power Build',meta:'Styrketræning · 40 min · Hårdt',desc:'Benstyrke til løbere, tilpasset hjemmet: håndvægte op til 20 kg og elastik',steps:powerbuild()},
 {id:'hiit',acc:'hiit',group:'HIIT',name:'Explosive HIIT Blast',meta:'HIIT · 45 min · Hårdt',desc:'Eksplosiv metabolisk træning til variation i ugen',steps:hiit()},
 {id:'pil',acc:'pil',group:'Pilates',name:'Core Stability Pilates',meta:'Pilates · 30 min · Let',desc:'Kernestabilitet, der understøtter løbepræstationen',steps:pilates()},
 {id:'yoga',acc:'yoga',group:'Yoga og mobilitet',name:'Runner Flexibility Flow',meta:'Yoga · 45 min · Moderat',desc:'Mobilitet for hofter, ben og ryg til løbere',steps:yoga()},
@@ -434,12 +441,16 @@ const pts=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
 const root=document.documentElement;
 function buildMenu(){const c=$('cards');c.innerHTML='';let grp=null;
 PROGRAMS.forEach(p=>{if(p.group!==grp){grp=p.group;const h=document.createElement('div');h.className='mg';h.textContent=grp;c.appendChild(h)}
-const b=document.createElement('button');b.className='pc';b.style.setProperty('--c','var(--acc-'+p.acc+')');
+const b=document.createElement('a');b.className='pc';b.href='#'+p.id;b.draggable=false;b.style.setProperty('--c','var(--acc-'+p.acc+')');
 const saved=parseInt(store.get('wk-'+p.id)||'0',10);
 b.innerHTML='<span class="m">'+p.meta+' · '+p.steps.length+' trin</span><h2>'+p.name+'</h2><p>'+p.desc+'</p><span class="go"><span style="font-size:14px;color:var(--ink2);font-weight:700">'+(saved>0?'Fortsæt ved trin '+(saved+1):'Klar til start')+'</span><span>'+(saved>0?'Fortsæt':'Start')+'</span></span>';
-b.onclick=()=>openProg(p,saved);c.appendChild(b)})}
-function openProg(p,i){prog=p;steps=p.steps;root.dataset.prog=p.id;$('menu').hidden=true;$('player').hidden=false;go(Math.min(Math.max(i||0,0),steps.length-1))}
-function home(){stopTimer();prog=null;$('player').hidden=true;$('sheet').hidden=true;root.dataset.prog='';buildMenu();$('menu').hidden=false}
+b.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();openProg(p,saved)};c.appendChild(b)})}
+/* Direkte links: adresse#id åbner et program (db, pb, hiit, pil, yoga, gf). Uden hash vises menuen. */
+function nav(id){if(location.hash.slice(1)===(id||''))return;try{history.pushState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){location.hash=id||''}}
+function route(){const id=location.hash.slice(1),p=PROGRAMS.find(x=>x.id===id);
+if(p){if(!prog||prog.id!==p.id)openProg(p,parseInt(store.get('wk-'+p.id)||'0',10))}else if(prog)home()}
+function openProg(p,i){nav(p.id);prog=p;steps=p.steps;root.dataset.prog=p.id;document.title=p.name;$('menu').hidden=true;$('sheet').hidden=true;$('player').hidden=false;go(Math.min(Math.max(i||0,0),steps.length-1))}
+function home(){nav('');stopTimer();prog=null;document.title='Træningsguide';$('player').hidden=true;$('sheet').hidden=true;root.dataset.prog='';buildMenu();$('menu').hidden=false}
 function setEx(key){ex=EX[key];$('env').innerHTML=(ex.env||'')+(ex.ticks?'<g id="tks"></g>':'');
 $('gl').style.display=ex.noground?'none':'';
 tk=[];if(ex.ticks){const g=$('tks');for(let k=0;k<8;k++){const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('y1','224');l.setAttribute('y2','231');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');l.style.stroke='var(--ink2)';g.appendChild(l);tk.push(l)}}
@@ -499,7 +510,8 @@ b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t">'+s.title+'<small>'
 b.onclick=()=>{$('sheet').hidden=true;go(i)};l.appendChild(b)});
 $('sheet').hidden=false;const on=l.querySelector('.on');if(on)on.scrollIntoView({block:'center'})}
 $('ov').onclick=openSheet;$('shx').onclick=()=>{$('sheet').hidden=true};
-buildMenu();requestAnimationFrame(loop);
+addEventListener('popstate',route);addEventListener('hashchange',route);
+buildMenu();route();requestAnimationFrame(loop);
 </script>
 </body>
 </html>
